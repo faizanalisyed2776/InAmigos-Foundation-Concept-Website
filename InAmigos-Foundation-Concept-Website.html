@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InAmigos Foundation — Empowering Lives</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest">
+    </script>
+
+    <style>
+        /* ============================================================
+                   RESET & BASE
+                   ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4361EE;
+            --secondary: #FF6D00;
+            --accent: #06D6A0;
+            --white: #FFFFFF;
+            --light-bg: #F8F9FA;
+            --dark: #12141D;
+            --text-muted: #A0AEC0;
+            --radius: 16px;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 400;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================================
+                   UTILITY
+                   ============================================================ */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.10);
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .section-title .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-sub {
+            font-size: 1.1rem;
+            color: #4a4e62;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================================
+                   BUTTONS
+                   ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 14px 32px;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+            box-shadow: 0 8px 28px rgba(255, 109, 0, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 40px rgba(255, 109, 0, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+        .btn-outline:hover {
+            background: var(--dark);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .btn-ghost {
+            background: rgba(67, 97, 238, 0.10);
+            color: var(--primary);
+        }
+        .btn-ghost:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(6, 214, 160, 0.35);
+        }
+
+        /* ============================================================
+                   NAVIGATION
+                   ============================================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 14px 0;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.30);
+            transition: all var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary);
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--dark);
+            padding: 4px 0;
+            transition: color var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            padding: 10px 28px;
+            font-size: 0.85rem;
+            border-radius: 60px;
+            background: var(--secondary);
+            color: var(--white);
+            font-weight: 600;
+            box-shadow: 0 0 0 0 rgba(255, 109, 0, 0);
+            transition: all var(--transition);
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 0 32px rgba(255, 109, 0, 0.45);
+            color: var(--white);
+        }
+        .nav-cta::after {
+            display: none;
+        }
+
+        /* Hamburger */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 4px;
+            transition: all var(--transition);
+            transform-origin: center;
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* ============================================================
+                   PAGES (visibility)
+                   ============================================================ */
+        .page {
+            display: none;
+            animation: fadeUp 0.6s ease forwards;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+                   HERO (Home)
+                   ============================================================ */
+        .hero {
+            padding: 140px 0 60px;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), #7B61FF, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #4a4e62;
+            max-width: 480px;
+            margin-bottom: 32px;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .hero-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background: var(--light-bg);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e0e7ff, #f0f4ff);
+        }
+        .hero-image svg {
+            width: 70%;
+            height: 70%;
+            opacity: 0.6;
+            color: var(--primary);
+        }
+        .hero-image .placeholder-text {
+            position: absolute;
+            bottom: 20px;
+            right: 24px;
+            font-size: 0.75rem;
+            color: #6b7280;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 4px 14px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ============================================================
+                   METRICS (floating banner)
+                   ============================================================ */
+        .metrics-banner {
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+            padding: 0 24px;
+        }
+        .metrics-banner .inner {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 32px 20px;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        .metric-item {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .metric-item .icon {
+            color: var(--primary);
+            width: 32px;
+            height: 32px;
+            margin-bottom: 4px;
+        }
+        .metric-item .number {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: var(--dark);
+            line-height: 1;
+        }
+        .metric-item .label {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+                   CORE PILLARS
+                   ============================================================ */
+        .pillars {
+            background: var(--light-bg);
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .pillar-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 28px 32px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid transparent;
+            text-align: center;
+        }
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(67, 97, 238, 0.15);
+        }
+        .pillar-card .icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            color: var(--primary);
+            transition: all var(--transition);
+        }
+        .pillar-card:hover .icon-wrap {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.06);
+        }
+        .pillar-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .pillar-card p {
+            color: #4a4e62;
+            font-size: 0.95rem;
+        }
+
+        /* ============================================================
+                   ABOUT
+                   ============================================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .about-image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .about-image-grid .img-placeholder {
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .about-image-grid .img-placeholder:first-child {
+            grid-row: span 2;
+            aspect-ratio: auto;
+            min-height: 200px;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .mv-block {
+            background: var(--light-bg);
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--accent);
+        }
+        .mv-block h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .mv-block p {
+            color: #4a4e62;
+            font-size: 0.95rem;
+        }
+
+        .badge-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px 48px;
+            justify-content: center;
+            margin-top: 48px;
+            padding: 24px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #4a4e62;
+        }
+        .badge-item svg {
+            color: var(--accent);
+            width: 28px;
+            height: 28px;
+        }
+
+        /* ============================================================
+                   CAUSES
+                   ============================================================ */
+        .causes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .cause-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .cause-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .cause-card .thumb {
+            height: 180px;
+            background: linear-gradient(135deg, #e0e7ff, #f0f4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        .cause-card .body {
+            padding: 20px 24px 24px;
+        }
+        .cause-card .body h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+        .cause-card .body p {
+            color: #4a4e62;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .progress-track {
+            flex: 1;
+            height: 8px;
+            background: #e9ecf0;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 40px;
+            background: var(--accent);
+            width: 0%;
+            transition: width 1.2s ease;
+        }
+        .progress-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--dark);
+            white-space: nowrap;
+        }
+        .cause-card .btn {
+            width: 100%;
+            justify-content: center;
+            font-size: 0.85rem;
+            padding: 12px;
+        }
+
+        /* ============================================================
+                   CONTACT
+                   ============================================================ */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+        .contact-form .form-group {
+            position: relative;
+            margin-bottom: 28px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px 18px 8px;
+            border: 2px solid #e2e6ee;
+            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            background: var(--white);
+            transition: border var(--transition);
+            outline: none;
+            color: var(--dark);
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary);
+        }
+        .contact-form label {
+            position: absolute;
+            left: 18px;
+            top: 16px;
+            font-size: 0.95rem;
+            color: #8a8f9e;
+            pointer-events: none;
+            transition: all var(--transition);
+            background: var(--white);
+            padding: 0 4px;
+        }
+        .contact-form input:focus+label,
+        .contact-form input:not(:placeholder-shown)+label,
+        .contact-form textarea:focus+label,
+        .contact-form textarea:not(:placeholder-shown)+label {
+            top: -10px;
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .contact-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .contact-info .info-card {
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: all var(--transition);
+        }
+        .contact-info .info-card:hover {
+            transform: translateX(6px);
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+        .contact-info .info-card svg {
+            color: var(--primary);
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+        .contact-info .info-card .content {
+            font-weight: 500;
+        }
+        .contact-info .info-card .content small {
+            display: block;
+            font-weight: 400;
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================================
+                   FOOTER
+                   ============================================================ */
+        .footer {
+            background: var(--dark);
+            color: var(--text-muted);
+            padding: 60px 0 32px;
+        }
+        .footer .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-brand .nav-logo {
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+        .footer-brand .nav-logo span {
+            color: var(--primary);
+        }
+        .footer-brand p {
+            font-size: 0.95rem;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+        .footer h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .footer ul a {
+            font-size: 0.9rem;
+            transition: color var(--transition);
+        }
+        .footer ul a:hover {
+            color: var(--white);
+        }
+        .footer-newsletter {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .footer-newsletter input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            border: 1px solid transparent;
+            transition: border var(--transition);
+        }
+        .footer-newsletter input:focus {
+            border-color: var(--primary);
+        }
+        .footer-newsletter input::placeholder {
+            color: var(--text-muted);
+        }
+        .footer-newsletter .btn {
+            padding: 12px 20px;
+            font-size: 0.8rem;
+            border-radius: 60px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            transition: all var(--transition);
+        }
+        .footer-social a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            grid-column: 1 / -1;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* ============================================================
+                   SCROLL ANIMATIONS
+                   ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+                   RESPONSIVE
+                   ============================================================ */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .hero-image {
+                aspect-ratio: 16/10;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .footer .container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .pillars-grid,
+            .causes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(14px);
+                flex-direction: column;
+                padding: 32px 24px;
+                gap: 20px;
+                box-shadow: var(--shadow-md);
+                transform: translateY(-120%);
+                transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+                align-items: stretch;
+                text-align: center;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .nav-cta {
+                text-align: center;
+            }
+
+            .metrics-banner .inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px 12px;
+                padding: 24px 16px;
+            }
+            .metric-item .number {
+                font-size: 1.8rem;
+            }
+
+            .pillars-grid,
+            .causes-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .about-image-grid .img-placeholder:first-child {
+                grid-row: auto;
+                min-height: 140px;
+            }
+
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .hero {
+                padding: 120px 0 40px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-padding {
+                padding: 56px 0;
+            }
+
+            .contact-info .info-card {
+                padding: 18px 20px;
+            }
+
+            .badge-bar {
+                gap: 16px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .metrics-banner .inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .metric-item .number {
+                font-size: 1.5rem;
+            }
+            .nav-logo {
+                font-size: 1.1rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .footer-newsletter {
+                flex-direction: column;
+            }
+            .footer-newsletter .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVIGATION
+    ============================================================ -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#" class="nav-logo" data-page="home">
+                InAmigos<span>Foundation</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" data-page="home" class="active">Home</a></li>
+                <li><a href="#" data-page="about">About</a></li>
+                <li><a href="#" data-page="causes">Causes</a></li>
+                <li><a href="#" data-page="contact">Contact</a></li>
+                <li><a href="#" data-page="contact" class="nav-cta">Donate Now</a></li>
+            </ul>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    PAGE: HOME
+    ============================================================ -->
+    <main id="page-home" class="page active">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="section-label">✨ Non-Profit</span>
+                    <h1>
+                        Empowering Lives,<br />
+                        <span class="gradient">Spreading Compassion</span>
+                    </h1>
+                    <p>
+                        We are a community-driven foundation dedicated to
+                        education, animal welfare, and skill development —
+                        creating lasting change across India.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary" data-page="contact">
+                            Donate Now
+                        </a>
+                        <a href="#" class="btn btn-outline" data-page="about">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- SVG placeholder (hero illustration) -->
+                    <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="60" r="40" fill="#4361EE" opacity="0.15" />
+                        <circle cx="100" cy="60" r="28" fill="#4361EE" opacity="0.25" />
+                        <circle cx="100" cy="60" r="16" fill="#4361EE" opacity="0.40" />
+                        <rect x="70" y="100" width="60" height="36" rx="4" fill="#06D6A0" opacity="0.30" />
+                        <rect x="80" y="110" width="40" height="18" rx="3" fill="#06D6A0" opacity="0.50" />
+                        <path d="M40 130 L160 130" stroke="#4361EE" stroke-width="2" opacity="0.15" />
+                        <path d="M60 140 L140 140" stroke="#4361EE" stroke-width="2" opacity="0.10" />
+                    </svg>
+                    <span class="placeholder-text">#InAmigosImpact</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- METRICS BANNER -->
+        <div class="metrics-banner">
+            <div class="container">
+                <div class="inner" id="metricsBanner">
+                    <div class="metric-item">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="number" data-count="12480">0</span>
+                        <span class="label">Beneficiaries</span>
+                    </div>
+                    <div class="metric-item">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        <span class="number" data-count="86">0</span>
+                        <span class="label">Projects</span>
+                    </div>
+                    <div class="metric-item">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span class="number" data-count="18">0</span>
+                        <span class="label">States</span>
+                    </div>
+                    <div class="metric-item">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span class="number" data-count="2450">0</span>
+                        <span class="label">Volunteers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORE PILLARS -->
+        <section class="pillars section-padding">
+            <div class="container text-center">
+                <span class="section-label">Our Focus</span>
+                <h2 class="section-title">Core <span class="highlight">Pillars</span></h2>
+                <p class="section-sub">
+                    We channel our energy into three transformative areas that
+                    build a stronger, kinder society.
+                </p>
+                <div class="pillars-grid">
+                    <div class="pillar-card reveal">
+                        <div class="icon-wrap">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </div>
+                        <h3>Education</h3>
+                        <p>Building schools, providing scholarships, and empowering underprivileged children with quality learning resources.</p>
+                    </div>
+                    <div class="pillar-card reveal">
+                        <div class="icon-wrap">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 15.5a5.5 5.5 0 0 1 0-11 5.5 5.5 0 0 1 0 11z"/><path d="M20 20l-5-5"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>
+                        </div>
+                        <h3>Animal Welfare</h3>
+                        <p>Rescue, rehabilitation, and medical care for stray animals, along with awareness campaigns for compassionate living.</p>
+                    </div>
+                    <div class="pillar-card reveal">
+                        <div class="icon-wrap">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M8 12l4-2 4 2"/></svg>
+                        </div>
+                        <h3>Skill Development</h3>
+                        <p>Vocational training, digital literacy, and entrepreneurship programs to create sustainable livelihoods.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    PAGE: ABOUT
+    ============================================================ -->
+    <main id="page-about" class="page">
+        <section class="section-padding" style="padding-top:140px;">
+            <div class="container">
+                <span class="section-label">About Us</span>
+                <h2 class="section-title">Our <span class="highlight">Story</span></h2>
+
+                <div class="about-grid">
+                    <div class="about-image-grid">
+                        <div class="img-placeholder">📚 Education</div>
+                        <div class="img-placeholder">🐾 Animal Care</div>
+                        <div class="img-placeholder">🛠️ Skill Dev</div>
+                    </div>
+                    <div>
+                        <p style="font-size:1.05rem;color:#4a4e62;margin-bottom:16px;">
+                            <strong>InAmigos Foundation</strong> was born from a simple belief —
+                            that every act of kindness ripples outward. Since 2018, we've been
+                            working on the ground to bridge gaps in education, animal welfare,
+                            and livelihood opportunities.
+                        </p>
+                        <p style="color:#4a4e62;margin-bottom:20px;">
+                            What started as a small group of friends volunteering on weekends
+                            has grown into a registered NGO with 2,450+ active volunteers
+                            across 18 states. Our approach is rooted in empathy, transparency,
+                            and measurable impact.
+                        </p>
+                        <a href="#" class="btn btn-primary" data-page="contact">Join Our Mission</a>
+                    </div>
+                </div>
+
+                <!-- Mission & Vision -->
+                <div class="mission-vision">
+                    <div class="mv-block reveal">
+                        <h4>🎯 Our Mission</h4>
+                        <p>To create equal opportunities for every individual and animal by providing access to education, healthcare, and sustainable skill-building programs.</p>
+                    </div>
+                    <div class="mv-block reveal">
+                        <h4>🌟 Our Vision</h4>
+                        <p>A compassionate India where no child is left behind, no animal suffers in silence, and every community thrives through collective action.</p>
+                    </div>
+                </div>
+
+                <!-- Accreditations -->
+                <div class="badge-bar">
+                    <span class="badge-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        Registered NGO (DAR)
+                    </span>
+                    <span class="badge-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        80G Tax Exempt
+                    </span>
+                    <span class="badge-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        FCRA Registered
+                    </span>
+                    <span class="badge-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        ISO 9001:2021
+                    </span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    PAGE: CAUSES
+    ============================================================ -->
+    <main id="page-causes" class="page">
+        <section class="section-padding" style="padding-top:140px;background:var(--light-bg);">
+            <div class="container">
+                <div class="text-center">
+                    <span class="section-label">Active Campaigns</span>
+                    <h2 class="section-title">Projects <span class="highlight">in Action</span></h2>
+                    <p class="section-sub">Every project is a step toward a better tomorrow. Support a cause that speaks to your heart.</p>
+                </div>
+
+                <div class="causes-grid" id="causesGrid">
+                    <!-- Card 1 -->
+                    <div class="cause-card reveal">
+                        <div class="thumb">📚 School for 500 Kids</div>
+                        <div class="body">
+                            <h3>Educate the Future</h3>
+                            <p>Building a primary school in rural Maharashtra to provide quality education for 500 children.</p>
+                            <div class="progress-wrap">
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width:74%;"></div>
+                                </div>
+                                <span class="progress-label">74%</span>
+                            </div>
+                            <a href="#" class="btn btn-primary" data-page="contact">Support Project</a>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="cause-card reveal">
+                        <div class="thumb">🐾 Animal Rescue Van</div>
+                        <div class="body">
+                            <h3>Street Paws Initiative</h3>
+                            <p>Mobile veterinary clinic and ambulance for injured stray animals in urban and rural areas.</p>
+                            <div class="progress-wrap">
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width:52%;"></div>
+                                </div>
+                                <span class="progress-label">52%</span>
+                            </div>
+                            <a href="#" class="btn btn-primary" data-page="contact">Support Project</a>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="cause-card reveal">
+                        <div class="thumb">🛠️ Digital Literacy Lab</div>
+                        <div class="body">
+                            <h3>Tech for All</h3>
+                            <p>Setting up computer labs and digital training centers for youth in low-income communities.</p>
+                            <div class="progress-wrap">
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width:91%;"></div>
+                                </div>
+                                <span class="progress-label">91%</span>
+                            </div>
+                            <a href="#" class="btn btn-primary" data-page="contact">Support Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    PAGE: CONTACT
+    ============================================================ -->
+    <main id="page-contact" class="page">
+        <section class="section-padding" style="padding-top:140px;">
+            <div class="container">
+                <div class="text-center">
+                    <span class="section-label">Get in Touch</span>
+                    <h2 class="section-title">Let's <span class="highlight">Connect</span></h2>
+                    <p class="section-sub">Have a question, idea, or want to partner with us? Reach out — we'd love to hear from you.</p>
+                </div>
+
+                <div class="contact-wrap">
+                    <!-- Form -->
+                    <div class="contact-form reveal">
+                        <form id="contactForm" onsubmit="event.preventDefault(); alert('Thank you for reaching out! We\'ll get back to you soon.');">
+                            <div class="form-group">
+                                <input type="text" id="name" placeholder=" " required />
+                                <label for="name">Full Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" placeholder=" " required />
+                                <label for="email">Email Address</label>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" placeholder=" " required></textarea>
+                                <label for="message">Your Message</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                                Send Message →
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <div class="info-card reveal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <div class="content">
+                                <strong>Address</strong>
+                                <small>72, Green Park, New Delhi — 110016, India</small>
+                            </div>
+                        </div>
+                        <div class="info-card reveal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <div class="content">
+                                <strong>Phone</strong>
+                                <small>+91 98765 43210</small>
+                            </div>
+                        </div>
+                        <div class="info-card reveal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <div class="content">
+                                <strong>Email</strong>
+                                <small>hello@inamigos.org</small>
+                            </div>
+                        </div>
+                        <div class="info-card reveal" style="border-left:5px solid var(--accent);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <div class="content">
+                                <strong>Office Hours</strong>
+                                <small>Mon–Sat · 9:00 AM – 6:00 PM IST</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <!-- Brand -->
+            <div class="footer-brand">
+                <div class="nav-logo">InAmigos<span>Foundation</span></div>
+                <p>Building a compassionate India through education, animal welfare, and skill development.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" data-page="about">About Us</a></li>
+                    <li><a href="#" data-page="causes">Our Projects</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                    <li><a href="#" data-page="contact">Donate</a></li>
+                </ul>
+            </div>
+
+            <!-- Resources -->
+            <div>
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Annual Report</a></li>
+                    <li><a href="#">Volunteer Handbook</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h4>Stay Updated</h4>
+                <p style="font-size:0.9rem;margin-bottom:12px;">Subscribe to our newsletter for impact stories and updates.</p>
+                <div class="footer-newsletter">
+                    <input type="email" placeholder="Your email" aria-label="Email for newsletter" />
+                    <button class="btn btn-primary" style="padding:12px 20px;font-size:0.8rem;">Subscribe</button>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 InAmigos Foundation. All rights reserved. Made with ❤️ for a better world.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // -------- NAVIGATION --------
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+            const navbar = document.getElementById('navbar');
+
+            navToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('open');
+            });
+
+            // Close nav on link click (mobile)
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    navToggle.classList.remove('active');
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // -------- PAGE SWITCHING --------
+            const pages = {
+                home: document.getElementById('page-home'),
+                about: document.getElementById('page-about'),
+                causes: document.getElementById('page-causes'),
+                contact: document.getElementById('page-contact')
+            };
+
+            const navAnchors = document.querySelectorAll('[data-page]');
+
+            function switchPage(pageId) {
+                // Hide all
+                Object.values(pages).forEach(p => p.classList.remove('active'));
+                // Show target
+                if (pages[pageId]) pages[pageId].classList.add('active');
+                // Update nav active state
+                document.querySelectorAll('.nav-links a').forEach(a => {
+                    a.classList.toggle('active', a.dataset.page === pageId);
+                });
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Re-trigger count-up if home
+                if (pageId === 'home') {
+                    setTimeout(initCountUp, 300);
+                    setTimeout(observeMetrics, 400);
+                }
+                // Re-trigger progress bar animation
+                if (pageId === 'causes') {
+                    setTimeout(animateProgressBars, 400);
+                }
+            }
+
+            navAnchors.forEach(el => {
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.dataset.page;
+                    if (page) switchPage(page);
+                });
+            });
+
+            // -------- SCROLL EFFECTS (navbar shadow) --------
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const scrollY = window.scrollY;
+                navbar.classList.toggle('scrolled', scrollY > 20);
+                lastScroll = scrollY;
+            });
+
+            // -------- REVEAL ON SCROLL (Intersection Observer) --------
+            const revealEls = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealEls.forEach(el => revealObserver.observe(el));
+
+            // -------- COUNT-UP ANIMATION --------
+            let countUpDone = false;
+            const metricNumbers = document.querySelectorAll('.metric-item .number');
+
+            function initCountUp() {
+                if (countUpDone) return;
+                const banner = document.getElementById('metricsBanner');
+                const rect = banner.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                if (!isVisible) return;
+
+                countUpDone = true;
+                metricNumbers.forEach(el => {
+                    const target = parseInt(el.dataset.count, 10);
+                    if (isNaN(target)) return;
+                    let current = 0;
+                    const increment = Math.ceil(target / 60);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = current.toLocaleString();
+                    }, 20);
+                });
+            }
+
+            function observeMetrics() {
+                const banner = document.getElementById('metricsBanner');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !countUpDone) {
+                            initCountUp();
+                        }
+                    });
+                }, { threshold: 0.3 });
+                observer.observe(banner);
+            }
+
+            // Trigger count-up on load if visible
+            setTimeout(() => {
+                observeMetrics();
+                // Also check immediately
+                const banner = document.getElementById('metricsBanner');
+                const rect = banner.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0 && !countUpDone) {
+                    initCountUp();
+                }
+            }, 300);
+
+            // -------- PROGRESS BAR ANIMATION (Causes) --------
+            function animateProgressBars() {
+                const fills = document.querySelectorAll('.progress-fill');
+                fills.forEach(fill => {
+                    const width = fill.style.width;
+                    fill.style.width = '0%';
+                    setTimeout(() => {
+                        fill.style.width = width;
+                    }, 100);
+                });
+            }
+
+            // Animate progress bars when causes page becomes visible
+            const causesObserver = new MutationObserver(() => {
+                if (pages.causes.classList.contains('active')) {
+                    setTimeout(animateProgressBars, 400);
+                }
+            });
+            causesObserver.observe(pages.causes, { attributes: true, attributeFilter: ['class'] });
+
+            // Also run on load if causes is active by default (it's not)
+            // But if user navigates to causes, it will trigger via the switchPage function
+
+            // -------- OVERRIDE switchPage to include progress animation --------
+            const originalSwitch = switchPage;
+            switchPage = function(pageId) {
+                originalSwitch(pageId);
+                if (pageId === 'causes') {
+                    setTimeout(animateProgressBars, 500);
+                }
+                if (pageId === 'home') {
+                    setTimeout(initCountUp, 300);
+                }
+            };
+
+            // Expose to global for inline onclick
+            window.switchPage = switchPage;
+
+            // -------- LUCIDE ICONS (optional, but we use inline SVG) --------
+            // No need to initialize lucide since we're using inline SVGs
+
+            console.log('🌟 InAmigos Foundation — website ready.');
+        });
+    </script>
+
+</body>
+</html>
